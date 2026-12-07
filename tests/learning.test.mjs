@@ -47,7 +47,7 @@ test('dashboard renders populated and empty states with existing case projection
  assert.match(trainer(s,{...context,reportView:"cases"}),/data-do="project-pair"/);
  assert.match(trainer(s,{...context,reportView:"guide"}),/Játékelméleti háttér/);
  assert.match(html,/id="outcome-player"/);
- assert.match(trainer(s,{...context,outcomePlayer:1}),/0 Győztes, 1 Vesztes, 0 Kórház, 0 Döntetlen/);
+ assert.match(trainer(s,{...context,outcomePlayer:1}),/0 Győztes, 1 Kitérés, 0 Kórház, 0 Döntetlen/);
  for (const tab of ['overview','players']) {
   const view = trainer(s,{...context,tab});
   assert.doesNotMatch(view,/compact-outcomes/);
@@ -122,7 +122,7 @@ test('the selected report and its projection show the same cumulative injuries a
  assert.doesNotMatch(running,/\+1 sérülés ebben a futamban/);
  const summary=trainer(state,context);
  assert.match(summary,/Sérülések<\/span><strong>15<\/strong>.*A szoba összes futama/);
- assert.match(summary,/0 Győztes, 0 Vesztes, 14 Kórház, 0 Döntetlen/);
+ assert.match(summary,/0 Győztes, 0 Kitérés, 14 Kórház, 0 Döntetlen/);
  const projected=presentationView(state,{target:'person',person:1,scope:'human',names:false,page:0});
  assert.match(projected,/Játékos 01/);
  assert.doesNotMatch(projected,/Azonos/);
@@ -159,7 +159,7 @@ test('scoreboard has its own trainer tab and paginates anonymously on the projec
  const html=trainer(state,{room:'ABCDEFGH',opened:new Set(),tab:'scores',filter:p.scope,presentation:p});
  assert.match(html,/id="trainer-tab-scores"[^>]*aria-pressed="true"/);
  assert.match(html,/id="score-order-points"[^>]*aria-pressed="true"/);
- assert.match(html,/Győztes.*Vesztes.*Kórház.*Döntetlen.*Pont/);
+ assert.match(html,/Győztes.*Kitérés.*Kórház.*Döntetlen.*Pont/);
  assert.match(html,/id="projection-shortcut-scores"/);
 });
 

@@ -1,6 +1,6 @@
 import { debriefCasePanel, debriefCaseSlide } from "./debrief-case.js?v=1";
 import { injuryCard } from "./injuries.js?v=1";
-import { analyse, outcomeReport, learningPeople, learningPatterns, learningGuide, learningProjection, presentationView, scoreReport, turnChart } from "./learning.js?v=35";
+import { analyse, outcomeReport, learningPeople, learningPatterns, learningGuide, learningProjection, presentationView, scoreReport, turnChart } from "./learning.js?v=36";
 import { carPositions, pairGroups, legacyPoints } from "./story.js?v=27";
 import { nightRoad } from "./live-race.js?v=15";
 
@@ -9,7 +9,7 @@ export const outcomes = {
   own: "Te tértél ki", other: "A másik autó tért ki",
   both: "Mindketten kitértek", crash: "Ütközés", stopped: "Félbemaradt",
 };
-const medals = { other:"Győztes", own:"Vesztes", crash:"Kórház", both:"Döntetlen" };
+const medals = { other:"Győztes", own:"Kitérés", crash:"Kórház", both:"Döntetlen" };
 const statuses = {
   lobby: "A rajtra vár", pending: "Döntésre vár", ready: "Döntés leadva",
   queued: "Új partnerre vár", finished: "Befejezte", starting: "A rajtra vár", driving: "Futam folyamatban",
