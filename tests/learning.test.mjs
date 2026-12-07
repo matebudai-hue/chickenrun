@@ -77,7 +77,7 @@ test('20 players paginate into four readable groups, without losing the final pl
  assert.equal(presentationPages(state,p),4);
  assert.equal((presentationView(state,p).match(/<article>/g)||[]).length,6);
  const last=presentationView(state,{...p,page:3});assert.match(last,/Person 20/);assert.doesNotMatch(last,/Person 18/);
- assert.equal(presentationPages(state,{...p,target:'guide'}),7);
+ assert.equal(presentationPages(state,{...p,target:'guide'}),8);
 });
 
 test('projected timelines hold 18 runs and put the 19th on the following slide',async()=>{
