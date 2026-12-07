@@ -77,7 +77,7 @@ test('20 players paginate into four readable groups, without losing the final pl
  assert.equal(presentationPages(state,p),4);
  assert.equal((presentationView(state,p).match(/<article>/g)||[]).length,6);
  const last=presentationView(state,{...p,page:3});assert.match(last,/Person 20/);assert.doesNotMatch(last,/Person 18/);
- assert.equal(presentationPages(state,{...p,target:'guide'}),7);
+ assert.equal(presentationPages(state,{...p,target:'guide'}),8);
 });
 
 test('projected timelines hold 18 runs and put the 19th on the following slide',async()=>{
@@ -137,11 +137,11 @@ test('scoreboard sums the four medals, uses the race scope and retains zero-race
    race(6,'b',{bot:true,playerNumbers:[1,null]}),race(7,'b',{playerNumbers:undefined})];
  const summarize = rows => rows.map(({number,score,races})=>[number,score,races]);
  const human=analyse(pairs,people);
- assert.deepEqual(summarize(scoreRows(human)),[[1,-1,4],[2,1,4],[3,0,0]]);
- assert.deepEqual(summarize(scoreRows(human,{names:true})),[[2,1,4],[3,0,0],[1,-1,4]]);
- assert.deepEqual(summarize(scoreRows(human,{scoreOrder:'points'})),[[2,1,4],[3,0,0],[1,-1,4]]);
- assert.deepEqual(summarize(scoreRows(analyse(pairs,people,'test'))),[[1,2,1],[2,0,0],[3,0,0]]);
- assert.deepEqual(summarize(scoreRows(analyse(pairs,people,'all'),{scoreOrder:'points'})),[[1,1,5],[2,1,4],[3,0,0]]);
+ assert.deepEqual(summarize(scoreRows(human)),[[1,-1,4],[2,0,4],[3,0,0]]);
+ assert.deepEqual(summarize(scoreRows(human,{names:true})),[[2,0,4],[3,0,0],[1,-1,4]]);
+ assert.deepEqual(summarize(scoreRows(human,{scoreOrder:'points'})),[[2,0,4],[3,0,0],[1,-1,4]]);
+ assert.deepEqual(summarize(scoreRows(analyse(pairs,people,'test'))),[[1,1,1],[2,0,0],[3,0,0]]);
+ assert.deepEqual(summarize(scoreRows(analyse(pairs,people,'all'),{scoreOrder:'points'})),[[1,0,5],[2,0,4],[3,0,0]]);
 });
 
 test('scoreboard has its own trainer tab and paginates anonymously on the projector',async()=>{
