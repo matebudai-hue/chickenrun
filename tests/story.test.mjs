@@ -100,7 +100,7 @@ test("the player sees the four medal totals and the current medal after the reve
   const html = player(state,context);
   assert.match(html,/<strong>Döntetlen<\/strong>/);
   assert.match(html,/<span>Győztes<\/span><strong>2<\/strong>/);
-  for (const label of ["Vesztes","Kórház","Döntetlen"]) {
+  for (const label of ["Kitérés","Kórház","Döntetlen"]) {
     assert.ok(html.includes("<span>"+label+"</span><strong>1</strong>"));
   }
   assert.doesNotMatch(player(state,{...context,reveal:{}}),/night-medals/);
