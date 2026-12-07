@@ -14,7 +14,7 @@ A tréner játék közben egy pillantással ellenőrzi a szoba működését. Fe
 - A fényoszlop magassága a nézetben lineárisan arányos a kitérések darabszámával. A méterjelölések a játék mérési pontjai, egyenletes vizuális kiosztással. Ütközés külön számláló. Egyoldalú kitérés egy jel, kölcsönös kitérés két jel, félbemaradt futam és nem végrehajtott gombnyomás nulla. Ha a végrehajtási pont hiányzik, az eset nem kap kitalált távolságot. A csoportos tesztjátékosos szűrés alatt a tesztsofőr végrehajtott kitérése is beletartozik; egyéni szűrésben csak a kiválasztott ember számít.
 - Kattintás egy mérési pontra megnyitja ott a futamokat, üzenetszámmal. Egy eset megnyitása az idővonalra visz. Időzített futamban, ahol mindkét adat megvan, a kitérési kérés és a tényleges kitérés helye külön szerepel.
 - Kivetítéskor változatlan az éjszakai racing stílus. A fényoszlopok nagyobbak, az összes futam listája a pulton marad. A leggyakoribb eredmény részesedése a tényleges kitérésekből számolódik; holtverseny esetén nincs egyetlen csúcsnak nevezve.
-- Pontszámok külön fülön, névvel vagy játékosszámmal kivetíthető, névsor vagy pont szerint. Győztes +2, Vesztes 0, Kórház −1, Döntetlen +1.
+- Pontszámok külön fülön, névvel vagy játékosszámmal kivetíthető, névsor vagy pont szerint. Győztes +1, Vesztes 0, Kórház −1, Döntetlen +1.
 
 ## Párbeszédek
 

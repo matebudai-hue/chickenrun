@@ -137,11 +137,11 @@ test('scoreboard sums the four medals, uses the race scope and retains zero-race
    race(6,'b',{bot:true,playerNumbers:[1,null]}),race(7,'b',{playerNumbers:undefined})];
  const summarize = rows => rows.map(({number,score,races})=>[number,score,races]);
  const human=analyse(pairs,people);
- assert.deepEqual(summarize(scoreRows(human)),[[1,-1,4],[2,1,4],[3,0,0]]);
- assert.deepEqual(summarize(scoreRows(human,{names:true})),[[2,1,4],[3,0,0],[1,-1,4]]);
- assert.deepEqual(summarize(scoreRows(human,{scoreOrder:'points'})),[[2,1,4],[3,0,0],[1,-1,4]]);
- assert.deepEqual(summarize(scoreRows(analyse(pairs,people,'test'))),[[1,2,1],[2,0,0],[3,0,0]]);
- assert.deepEqual(summarize(scoreRows(analyse(pairs,people,'all'),{scoreOrder:'points'})),[[1,1,5],[2,1,4],[3,0,0]]);
+ assert.deepEqual(summarize(scoreRows(human)),[[1,-1,4],[2,0,4],[3,0,0]]);
+ assert.deepEqual(summarize(scoreRows(human,{names:true})),[[2,0,4],[3,0,0],[1,-1,4]]);
+ assert.deepEqual(summarize(scoreRows(human,{scoreOrder:'points'})),[[2,0,4],[3,0,0],[1,-1,4]]);
+ assert.deepEqual(summarize(scoreRows(analyse(pairs,people,'test'))),[[1,1,1],[2,0,0],[3,0,0]]);
+ assert.deepEqual(summarize(scoreRows(analyse(pairs,people,'all'),{scoreOrder:'points'})),[[1,0,5],[2,0,4],[3,0,0]]);
 });
 
 test('scoreboard has its own trainer tab and paginates anonymously on the projector',async()=>{

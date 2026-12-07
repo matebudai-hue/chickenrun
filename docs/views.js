@@ -1,6 +1,6 @@
 import { debriefCasePanel, debriefCaseSlide } from "./debrief-case.js?v=1";
 import { injuryCard } from "./injuries.js?v=1";
-import { analyse, outcomeReport, learningPeople, learningPatterns, learningGuide, learningProjection, presentationView, scoreReport, turnChart } from "./learning.js?v=34";
+import { analyse, outcomeReport, learningPeople, learningPatterns, learningGuide, learningProjection, presentationView, scoreReport, turnChart } from "./learning.js?v=35";
 import { carPositions, pairGroups, legacyPoints } from "./story.js?v=27";
 import { nightRoad } from "./live-race.js?v=15";
 
