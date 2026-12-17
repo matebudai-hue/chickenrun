@@ -35,6 +35,8 @@ await mkdir("dist/.openai", { recursive: true });
 await Promise.all([
   writeFile("dist/server/assets.js", "export default "+JSON.stringify(assets)+";\n"),
   copyFile("worker/index.js", "dist/server/index.js"),
+  copyFile("worker/coffee.js", "dist/server/coffee.js"),
+  copyFile("worker/coffee-catalog.js", "dist/server/coffee-catalog.js"),
   copyFile("worker/game.js", "dist/server/game.js"),
   copyFile("worker/race.js", "dist/server/race.js"),
   copyFile("worker/xy.js", "dist/server/xy.js"),

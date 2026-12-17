@@ -1,3 +1,4 @@
+import { coffeeApi } from './coffee.js';
 import { api, d1Store } from "./game.js";
 import { xyApi } from "./xy.js";
 import assets from "./assets.js";
@@ -20,7 +21,9 @@ async function handleApi(request, env, ctx) {
   }
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
   const response = env.DB
-    ? new URL(request.url).pathname.startsWith("/api/xy/")
+    ? new URL(request.url).pathname.startsWith("/api/coffee/")
+      ? await coffeeApi(request, env.DB)
+      : new URL(request.url).pathname.startsWith("/api/xy/")
       ? await xyApi(request, d1Store(env.DB), env.XY_ACTIVITY_OWNER_DIGEST)
       : await api(request, d1Store(env.DB), promise => ctx.waitUntil(promise))
     : Response.json({ error: "Az adatbázis nem elérhető." }, { status: 503 });
